@@ -1,22 +1,24 @@
-# CNAGENT v3.3.1
+# CNAGENT v3.3.2
 
 受控 Claude、本机独立 Magpie 与 JP 网络出口。新 CN 不获得 JP SSH 管理权限。
 
-- [完整安装包](https://github.com/saltonzhang/cnagent/releases/download/v3.3.1/CN-MAC-AI-DEPLOYMENT-KIT.zip) · [SHA256](https://github.com/saltonzhang/cnagent/releases/download/v3.3.1/CN-MAC-AI-DEPLOYMENT-KIT.zip.sha256)
-- **已有 CN 无需重装**：[仓库共享组件小更新](https://github.com/saltonzhang/cnagent/releases/download/v3.3.1/CN-MAC-REPO-SHARING-UPDATE.zip) · [SHA256](https://github.com/saltonzhang/cnagent/releases/download/v3.3.1/CN-MAC-REPO-SHARING-UPDATE.zip.sha256)
+- [完整安装包](https://github.com/saltonzhang/cnagent/releases/download/v3.3.2/CN-MAC-AI-DEPLOYMENT-KIT.zip) · [SHA256](https://github.com/saltonzhang/cnagent/releases/download/v3.3.2/CN-MAC-AI-DEPLOYMENT-KIT.zip.sha256)
+- **已有 CN 无需重装**：[仓库共享组件小更新](https://github.com/saltonzhang/cnagent/releases/download/v3.3.2/CN-MAC-REPO-SHARING-UPDATE.zip) · [SHA256](https://github.com/saltonzhang/cnagent/releases/download/v3.3.2/CN-MAC-REPO-SHARING-UPDATE.zip.sha256)
 - [新 CN 安装提示词](AI-INSTALL-PROMPT.md) · [已有 CN 升级提示词](AI-UPDATE-PROMPT.md) · [管理员签发提示词](AI-ADMIN-PROMPT.md)
 - [安装手册](CN-MAC-AI-DEPLOYMENT.md) · [仓库共享手册](fleet-kit/repo-sharing/README.md) · [JP 管理手册](JP-MAC-DEVICE-ENROLLMENT.md)
 
-## v3.3.1 更新
+## v3.3.2 更新
 
-安装提示词简化：只检查 CN 专属的账户、端口和目录冲突，不询问本机其他服务；仓库共享只安装工具，不询问项目路径，之后用 share-repo 授权。软件版本、设备策略和 JP 配置与 v3.3.0 相同。
+管理员签发提示词更新：签发默认 --unlimited，真实额度由管理台额度池按份额控制；新设备份额取未分配部分均分；撤销设备要同时移出交付记录和管理台策略；已撤销的设备 ID 不可复用。管理台页面新增份额滑块，并取消月额度限制。
+
+上一版：安装提示词简化：只检查 CN 专属的账户、端口和目录冲突，不询问本机其他服务；仓库共享只安装工具，不询问项目路径，之后用 share-repo 授权。软件版本、设备策略和 JP 配置与 v3.3.0 相同。
 
 ## 新 CN 安装提示词
 
 把下面整段发给新 CN Mac 上的 AI（普通管理员账户，有终端权限）：
 
 ```text
-请按 https://github.com/saltonzhang/cnagent/releases/tag/v3.3.1 实际安装本机受控 Claude 环境，不要只给方案。
+请按 https://github.com/saltonzhang/cnagent/releases/tag/v3.3.2 实际安装本机受控 Claude 环境，不要只给方案。
 下载同版 CN-MAC-AI-DEPLOYMENT-KIT.zip 和 SHA256，校验后阅读包内 CN-MAC-AI-DEPLOYMENT.md、适用 AGENTS.md，先检查系统、账户、端口及已有安装，安装所有必要软件。只检查 CN 专属项：cnagent/cnagentnet 账户、端口 3435/44337/18190、/Library/Application Support/CN-Agent-Egress、/Library/Application Support/CN-Agent-Installer-v3、/var/db/cn-agent-egress-net。用户 Downloads 下的 CN-Agent-Enrollment 是安装器自己的申请文件输出目录，里面的旧文件不是冲突，不要因此停止，也不要删除；发现前面列出的路径冲突时才停止，不删除状态绕过。本机其他已有软件和服务一律不接触、不询问、不在报告里描述。
 按 162 当前配置规则：Claude 默认 model=sonnet；ANTHROPIC_DEFAULT_SONNET_MODEL、ANTHROPIC_DEFAULT_OPUS_MODEL、ANTHROPIC_DEFAULT_HAIKU_MODEL 全部指向 remote-magpie/group/cn-default，实际模型由 JP 统一选择。菜单可以保留多个 Custom 标签；不隐藏菜单、不新加模型白名单、不强制 effort。Claude 保持 2.1.198；新装 CN 前端 Magpie 为经验证的官方 0.1.4777；JP 定制核心不替换，不加入未接入的分类修复。
 复用办公室现有 WireGuard 和 JP 10.9.8.30。CN 不 SSH 登录 JP，不索取其管理凭据。逐机生成私钥和 request.json，告诉我申请文件路径，等待管理员确认设备并设置、核验独立 Key 的额度后返回 access.json，管理员还需在 JP 管理台配置并启用该设备策略（普通 CN 不索要管理账号），再导入继续安装；不自行默认不限额，不共享其他设备 Key。

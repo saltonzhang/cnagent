@@ -1,4 +1,4 @@
-# CN installer kit v3.3.1 — no JP login from CN
+# CN installer kit v3.3.2 — no JP login from CN
 
 Read archive-root `CN-MAC-AI-DEPLOYMENT.md`. On a new CN Mac, its ordinary administrator runs `bash install.sh`. All baseline software is bundled for arm64/Intel. The installer prepares local accounts/software and exports a public device request, then reports **awaiting_admin_access_bundle**, not success.
 

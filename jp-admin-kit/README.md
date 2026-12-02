@@ -1,1 +1,1 @@
-JP administrator kit v3.3.1. Read JP-MAC-DEVICE-ENROLLMENT.md. Explicit per-device budget or approved unlimited is required before issuance; existing policies are not changed on installation. No secrets included.
+JP administrator kit v3.3.2. Read JP-MAC-DEVICE-ENROLLMENT.md. Explicit per-device budget or approved unlimited is required before issuance; existing policies are not changed on installation. No secrets included.
